@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Тестирование форм</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f7f6; color: #172f29; font: 16px/1.5 system-ui, sans-serif; }
+        main { width: min(840px, 92%); margin: clamp(32px, 9vh, 100px) auto; }
+        h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.035em; }
+        p { color: #53665e; margin: 6px 0 26px; }
+        .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        form { background: white; border: 1px solid #dce5df; border-radius: 16px; padding: clamp(18px, 3vw, 30px); }
+        h2 { font-size: 21px; margin: 0 0 6px; }
+        small { display: block; color: #52635e; font-size: 14px; }
+        code { color: #11664c; font-size: 13px; }
+        label { display: block; margin-top: 20px; font-size: 14px; font-weight: 600; }
+        input, button { width: 100%; padding: 12px 14px; border-radius: 8px; font: 16px system-ui, sans-serif; }
+        input { margin-top: 6px; color: inherit; border: 1px solid #bfcec8; }
+        button { margin-top: 24px; border: none; background: #10684f; color: white; cursor: pointer; font-weight: 600; }
+        button:hover { background: #09523e; }
+        :focus-visible { outline: 3px solid #329776; outline-offset: 3px; }
+        @media (max-width: 720px) { .forms { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
     <!-- Keep test values out of the URL recorded by Metrika. -->
@@ -42,18 +61,33 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/92616566" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
-    <h2>Форма 1 — обычная</h2>
-    <form id="form-1" action="" method="get">
-        <input type="text" name="name" placeholder="Ваше имя" required>
-        <input type="email" name="email" placeholder="Ваш email" required>
-        <button type="submit">Отправить</button>
-    </form>
-
-    <h2>Форма 2 — с классом ym-disable-submit</h2>
-    <form id="form-2" class="ym-disable-submit" action="" method="get">
-        <input type="text" name="name" placeholder="Ваше имя" required>
-        <input type="email" name="email" placeholder="Ваш email" required>
-        <button type="submit">Отправить</button>
-    </form>
+    <main>
+        <h1>Тестирование форм</h1>
+        <p>Для проверки используйте вымышленные имя и email.</p>
+        <div class="forms">
+            <form id="form-1" method="get" aria-labelledby="title-1">
+                <h2 id="title-1">Форма 1</h2>
+                <small>Без классов Метрики</small>
+                <label>Имя
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" placeholder="Ваш email" required>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+            <form id="form-2" class="ym-disable-submit" method="get" aria-labelledby="title-2">
+                <h2 id="title-2">Форма 2</h2>
+                <small><code>ym-disable-submit</code> · <code>ym-disable-keys</code></small>
+                <label>Имя
+                    <input class="ym-disable-keys" type="text" name="name" placeholder="Ваше имя" required>
+                </label>
+                <label>Email
+                    <input class="ym-disable-keys" type="email" name="email" placeholder="Ваш email" required>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </main>
 </body>
 </html>
