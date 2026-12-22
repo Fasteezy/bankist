@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тестирование форм</title>
+</head>
+<body>
+    <h2>Форма 1 — обычная</h2>
+    <form id="form-1" action="" method="get">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="email" name="email" placeholder="Ваш email" required>
+        <button type="submit">Отправить</button>
+    </form>
+
+    <h2>Форма 2 — с классом ym-disable-submit</h2>
+    <form id="form-2" class="ym-disable-submit" action="" method="get">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="email" name="email" placeholder="Ваш email" required>
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>
